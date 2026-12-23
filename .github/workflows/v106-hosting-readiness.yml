@@ -1,0 +1,42 @@
+name: V106 beta hosting readiness
+on:
+  push:
+    branches: [v106-deploy-preview]
+    paths:
+      - '.github/workflows/v106-hosting-readiness.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  readiness:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify extracted V106 app
+        run: |
+          set -euo pipefail
+          test -f pnpm-lock.yaml
+          test -d app
+          test -f vite.config.ts
+          test -f .openai/hosting.json
+      - name: Check Cloudflare beta configuration without printing secrets
+        env:
+          CF_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CF_D1_DATABASE_ID: ${{ secrets.V106_BETA_D1_DATABASE_ID }}
+          CF_R2_BUCKET: ${{ vars.V106_BETA_R2_BUCKET }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          missing=0
+          for name in CF_API_TOKEN CF_ACCOUNT_ID CF_D1_DATABASE_ID CF_R2_BUCKET; do
+            if [ -z "${!name:-}" ]; then
+              echo "::warning::Missing beta hosting configuration: $name"
+              missing=1
+            fi
+          done
+          if [ "$missing" -eq 1 ]; then
+            echo "::notice::Cloudflare beta deployment blocked until dedicated credentials and storage are configured. No production deployment attempted."
+            exit 0
+          fi
+          echo "Cloudflare beta credentials and storage identifiers are present (values withheld). Deployment remains disabled until binding and migration checks are implemented."

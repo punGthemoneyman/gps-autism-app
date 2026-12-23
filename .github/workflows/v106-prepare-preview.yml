@@ -1,0 +1,38 @@
+name: Prepare V106 deployable preview source
+on:
+  push:
+    branches: [v106-deploy-preview]
+    paths:
+      - '.github/workflows/v106-prepare-preview.yml'
+      - 'GPS_Autism_V106_Staging_Source.zip'
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Unpack tested source into preview branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/v106"
+          unzip -q GPS_Autism_V106_Staging_Source.zip -d "$RUNNER_TEMP/v106"
+          SOURCE="$RUNNER_TEMP/v106"
+          if [ ! -f "$SOURCE/pnpm-lock.yaml" ]; then
+            SOURCE="$(find "$RUNNER_TEMP/v106" -name pnpm-lock.yaml -type f -print -quit | xargs -r dirname)"
+          fi
+          test -f "$SOURCE/pnpm-lock.yaml"
+          test -f "$SOURCE/scripts/release-check.mjs"
+          test -d "$SOURCE/app"
+          rsync -a --exclude='.git' --exclude='.github' --exclude='node_modules' --exclude='.env' --exclude='.env.*' "$SOURCE/" "$GITHUB_WORKSPACE/"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Extract verified V106 source for preview deployment"
+            git push origin HEAD:v106-deploy-preview
+          fi

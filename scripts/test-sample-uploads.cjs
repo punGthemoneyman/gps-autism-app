@@ -1,0 +1,37 @@
+const {test}=require("node:test"), assert=require("node:assert/strict"), fs=require("node:fs"), ts=require("typescript"), vm=require("node:vm");
+const {DatabaseSync}=require("node:sqlite"), db=new DatabaseSync(":memory:");
+db.exec(fs.readFileSync("drizzle/0007_plain_white_tiger.sql","utf8").replaceAll("--> statement-breakpoint",""));
+db.exec(fs.readFileSync("drizzle/0011_wooden_meggan.sql","utf8").replaceAll("--> statement-breakpoint",""));
+let current=null;
+const raw={prepare(sql){let args=[];return {bind(...v){args=v;return this},async all(){return {results:db.prepare(sql).all(...args)}},async first(){return db.prepare(sql).get(...args)||null},async run(){return db.prepare(sql).run(...args)}}},async batch(statements){return Promise.all(statements.map(s=>s.run()))}};
+const storage={};
+const objects=new Map(),bucket={async put(k,data){objects.set(k,data)},async get(k){const body=objects.get(k);return body?{body}:null},async delete(k){objects.delete(k)}};
+function load(path){const mod={exports:{}};const js=ts.transpileModule(fs.readFileSync(path,"utf8"),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;vm.runInNewContext(js,{exports:mod.exports,require(n){if(n==="cloudflare:workers")return {env:storage};if(n==="@/lib/raw-db")return {rawDb:()=>raw};if(n==="@/lib/profile-access")return {profileIdentity:async()=>current,profileJson:(data,status=200)=>Response.json(data,{status})};return require(n)},Response,Request,URL,Uint8Array,TextDecoder,Date,crypto});return mod.exports;}
+storage.BUCKET=bucket;
+const route=load("app/api/sample-uploads/route.ts"),item=load("app/api/sample-uploads/[id]/route.ts");
+const url="https://example.test/api/sample-uploads",post=(name,body,confirmed=true,pilot=true)=>new Request(url,{method:"POST",headers:{origin:"https://example.test","x-file-name":encodeURIComponent(name),...(confirmed?{"x-fictional-or-redacted":"true"}:{}),...(pilot?{"x-pilot-acknowledged":"true"}:{})},body});
+test("sample file bytes are private to the uploader and can be deleted",async()=>{
+  assert.equal((await route.GET()).status,401);
+  current={id:"alice",email:"a@test.invalid"};
+  assert.equal((await route.POST(post("sample.txt",new TextEncoder().encode("fictional"),false))).status,400);
+  assert.equal((await route.POST(post("sample.txt",new TextEncoder().encode("fictional"),true,false))).status,400);
+  const jpg=Uint8Array.from([255,216,255,217]);
+  assert.equal((await route.POST(post("bad.jpg",new Uint8Array([1,2,3])))).status,415);
+  assert.equal((await route.POST(post("invalid-utf8.txt",new Uint8Array([255,254])))).status,415);
+  assert.equal((await route.POST(post("disguised.pdf",new TextEncoder().encode("not a PDF")))).status,415);
+  const email=await route.POST(post("forwarded.eml",new TextEncoder().encode("From: example@test.invalid\nSubject: Fictional award\n\nSample message")));assert.equal(email.status,201);
+  assert.equal((await route.POST(post("unreadable.xyz",new TextEncoder().encode("sample")))).status,415);
+  const uploaded=await route.POST(post("photo.jpg",jpg));assert.equal(uploaded.status,201);
+  const {file}=await uploaded.json();assert.equal((await route.GET()).status,200);
+  const params={params:Promise.resolve({id:file.id})};
+  current={id:"bob",email:"b@test.invalid"};assert.equal((await item.GET(new Request(url+"/"+file.id),params)).status,404);
+  assert.equal((await item.DELETE(new Request(url+"/"+file.id,{method:"DELETE",headers:{origin:"https://example.test"}}),params)).status,404);
+  current={id:"alice",email:"a@test.invalid"};
+  delete storage.BUCKET;
+  assert.equal((await item.GET(new Request(url+"/"+file.id),params)).status,503);
+  assert.equal((await item.DELETE(new Request(url+"/"+file.id,{method:"DELETE",headers:{origin:"https://example.test"}}),params)).status,503);
+  storage.BUCKET=bucket;
+  const download=await item.GET(new Request(url+"/"+file.id),params);assert.equal(download.status,200);assert.deepEqual(new Uint8Array(await download.arrayBuffer()),jpg);
+  assert.equal((await item.DELETE(new Request(url+"/"+file.id,{method:"DELETE",headers:{origin:"https://example.test"}}),params)).status,200);
+  assert.equal((await item.GET(new Request(url+"/"+file.id),params)).status,404);
+});

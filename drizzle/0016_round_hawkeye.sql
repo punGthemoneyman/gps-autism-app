@@ -1,0 +1,1 @@
+ALTER TABLE `patient_profiles` ADD `avatar_version` integer DEFAULT 0 NOT NULL;

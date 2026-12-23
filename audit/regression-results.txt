@@ -1,0 +1,24 @@
+✔ AI key is server-side and missing key or anonymous users never reach provider (9.594906ms)
+✔ workspace isolation, scoped access, progress history, viewer restrictions and revocation (23.889678ms)
+✔ owner-only case assignment and review honor scoped workspace access (6.247469ms)
+✔ direct coordination only: member identity, threading, access and revocation (17.202849ms)
+✔ permission drafts are owner controlled, limited to members, withdrawable and do not change message permissions (13.337386ms)
+✔ people control their profiles and photo access follows workspace membership (15.980018ms)
+✔ sample file bytes are private to the uploader and can be deleted (12.747888ms)
+✔ safety plan rejects anonymous/cross-origin writes, persists per account and surfaces storage failure (11.426828ms)
+✔ story is public but edits require founder identity, valid content and same origin (3.548819ms)
+✔ provider search validates input, filters inactive/outside-ZIP entries and reports upstream failures (3.103926ms)
+✔ auth helpers reject offsite/reserved return paths and require complete platform identity (0.54036ms)
+✔ date-only deadlines use the Phoenix calendar across UTC midnight and month boundaries (4.942998ms)
+✔ profile authentication, isolation, validation, persistence and stale-write protection (11.014066ms)
+✔ sample matches require an owned file and disappear when deleted (2.730212ms)
+✔ support permissions, persistence, validation and audit history (9.055457ms)
+✔ invitations bind email, expire, are single use, isolate records, and cannot elevate a self-selected role (26.356742ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 867.676591

@@ -1,0 +1,354 @@
+{
+  "Connecticut": {
+    "names": [
+      "AFCAMP",
+      "Connecticut\u00a0Parent Advocacy Center"
+    ],
+    "source": "https://www.parentcenterhub.org/region-a/"
+  },
+  "Delaware": {
+    "names": [
+      "Parent Information Center of Delaware"
+    ],
+    "source": "https://www.parentcenterhub.org/region-a/"
+  },
+  "District of Columbia": {
+    "names": [
+      "Advocates for Justice and Education, Inc."
+    ],
+    "source": "https://www.parentcenterhub.org/region-a/"
+  },
+  "Maine": {
+    "names": [
+      "Maine Parent Federation"
+    ],
+    "source": "https://www.parentcenterhub.org/region-a/"
+  },
+  "Maryland": {
+    "names": [
+      "Parents\u2019 Place of Maryland, Inc."
+    ],
+    "source": "https://www.parentcenterhub.org/region-a/"
+  },
+  "Massachusetts": {
+    "names": [
+      "Federation for Children with Special Needs"
+    ],
+    "source": "https://www.parentcenterhub.org/region-a/"
+  },
+  "New Hampshire": {
+    "names": [
+      "Parent Information Center of New Hampshire"
+    ],
+    "source": "https://www.parentcenterhub.org/region-a/"
+  },
+  "New Jersey": {
+    "names": [
+      "SPAN",
+      "Association for Special Children and Families (CPRC)"
+    ],
+    "source": "https://www.parentcenterhub.org/region-a/"
+  },
+  "New York": {
+    "names": [
+      "Starbridge (all NY except NYC)",
+      "Advocates for Children (NYC)",
+      "INCLUDEnyc (NYC)",
+      "Sinergia (NYC)",
+      "The LIAC (Nassau/Suffolk)",
+      "Parent Network of Western New York",
+      "United We Stand (Brooklyn)",
+      "Community Inclusion & Development Alliance (CPRC)"
+    ],
+    "source": "https://www.parentcenterhub.org/region-a/"
+  },
+  "Pennsylvania": {
+    "names": [
+      "PEAL Center",
+      "HUNE",
+      "Mission Empower (Erie County)"
+    ],
+    "source": "https://www.parentcenterhub.org/region-a/"
+  },
+  "Puerto Rico": {
+    "names": [
+      "APNI, Inc."
+    ],
+    "source": "https://www.parentcenterhub.org/region-a/"
+  },
+  "Rhode Island": {
+    "names": [
+      "RIPIN"
+    ],
+    "source": "https://www.parentcenterhub.org/region-a/"
+  },
+  "Vermont": {
+    "names": [
+      "Vermont Family Network"
+    ],
+    "source": "https://www.parentcenterhub.org/region-a/"
+  },
+  "Illinois": {
+    "names": [
+      "Family Matters \u2013 PTI (serves all Illinois)",
+      "Family Resource Center on Disabilities (confirm current services)"
+    ],
+    "source": "https://www.parentcenterhub.org/region-c/"
+  },
+  "Indiana": {
+    "names": [
+      "INDIANA RESOURCE CENTER FOR FAMILIES WITH SPECIAL NEEDS INC (IN*SOURCE) \u2013 PTI"
+    ],
+    "source": "https://www.parentcenterhub.org/region-c/"
+  },
+  "Iowa": {
+    "names": [
+      "Access For Special Kids Resource Center (ASK) \u2013 PTI"
+    ],
+    "source": "https://www.parentcenterhub.org/region-c/"
+  },
+  "Kansas": {
+    "names": [
+      "Families Together, Inc. \u2013 PTI"
+    ],
+    "source": "https://www.parentcenterhub.org/region-c/"
+  },
+  "Kentucky": {
+    "names": [
+      "Kentucky Special Parent Involvement Network (KY-SPIN) \u2013 PTI"
+    ],
+    "source": "https://www.parentcenterhub.org/region-c/"
+  },
+  "Michigan": {
+    "names": [
+      "Michigan Alliance for Families \u2013 PTI"
+    ],
+    "source": "https://www.parentcenterhub.org/region-c/"
+  },
+  "Minnesota": {
+    "names": [
+      "PACER Center, Inc. \u2013 PTI"
+    ],
+    "source": "https://www.parentcenterhub.org/region-c/"
+  },
+  "Missouri": {
+    "names": [
+      "Missouri Parents Act (MPACT) \u2013 PTI"
+    ],
+    "source": "https://www.parentcenterhub.org/region-c/"
+  },
+  "Montana": {
+    "names": [
+      "Montana Empowerment Center, Inc"
+    ],
+    "source": "https://www.parentcenterhub.org/region-c/"
+  },
+  "Nebraska": {
+    "names": [
+      "PTI Nebraska \u2013 PTI"
+    ],
+    "source": "https://www.parentcenterhub.org/region-c/"
+  },
+  "North Dakota": {
+    "names": [
+      "Pathfinder Parent Center \u2013 PTI"
+    ],
+    "source": "https://www.parentcenterhub.org/region-c/"
+  },
+  "Ohio": {
+    "names": [
+      "Ohio Coalition for the Education of Children with Disabilities \u2013 PTI"
+    ],
+    "source": "https://www.parentcenterhub.org/region-c/"
+  },
+  "South Dakota": {
+    "names": [
+      "South Dakota Parent Connection \u2013 PTI"
+    ],
+    "source": "https://www.parentcenterhub.org/region-c/"
+  },
+  "Wisconsin": {
+    "names": [
+      "Alianza Latina Aplicando Soluciones (A.L.A.S.) \u2013 CPRC",
+      "Wisconsin FACETS \u2013 PTI"
+    ],
+    "source": "https://www.parentcenterhub.org/region-c/"
+  },
+  "West Virginia": {
+    "names": [
+      "West Virginia Parent Training and Information \u2013 PTI"
+    ],
+    "source": "https://www.parentcenterhub.org/region-c/"
+  },
+  "Wyoming": {
+    "names": [
+      "Parents Helping Parents of WY, Inc \u2013 PTI"
+    ],
+    "source": "https://www.parentcenterhub.org/region-c/"
+  },
+  "Alaska": {
+    "names": [
+      "Stone Soup Group",
+      "LINKS Parent Resource Center"
+    ],
+    "source": "https://www.parentcenterhub.org/region-d/"
+  },
+  "Arizona": {
+    "names": [
+      "Encircle Families (formerly Raising Special Kids)"
+    ],
+    "source": "https://www.parentcenterhub.org/region-d/"
+  },
+  "California": {
+    "names": [
+      "Matrix Parent Network and Resource Center",
+      "ParentsCAN",
+      "Disability Rights Education and Defense Fund",
+      "Support for Families of Children with Disabilities",
+      "Parents Helping Parents",
+      "Exceptional Parents Unlimited",
+      "Team of Advocates for Special Kids",
+      "CARES CPRC",
+      "Chinese Parents Association for the Disabled",
+      "Fiesta Educativa"
+    ],
+    "source": "https://www.parentcenterhub.org/region-d/"
+  },
+  "Colorado": {
+    "names": [
+      "PEAK Parent Center",
+      "Show & Tell"
+    ],
+    "source": "https://www.parentcenterhub.org/region-d/"
+  },
+  "Hawaii": {
+    "names": [
+      "Learning Disabilities Association of Hawaii"
+    ],
+    "source": "https://www.parentcenterhub.org/region-d/"
+  },
+  "Idaho": {
+    "names": [
+      "Idaho Parents Unlimited, Inc."
+    ],
+    "source": "https://www.parentcenterhub.org/region-d/"
+  },
+  "New Mexico": {
+    "names": [
+      "EPICS",
+      "Parents Reaching Out"
+    ],
+    "source": "https://www.parentcenterhub.org/region-d/"
+  },
+  "Nevada": {
+    "names": [
+      "Nevada PEP"
+    ],
+    "source": "https://www.parentcenterhub.org/region-d/"
+  },
+  "Oregon": {
+    "names": [
+      "FACT Oregon",
+      "Central Oregon\u00a0Disability Support Network"
+    ],
+    "source": "https://www.parentcenterhub.org/region-d/"
+  },
+  "Utah": {
+    "names": [
+      "Utah Parent Center"
+    ],
+    "source": "https://www.parentcenterhub.org/region-d/"
+  },
+  "Washington": {
+    "names": [
+      "Washington PAVE",
+      "Open Doors for Multicultural Families"
+    ],
+    "source": "https://www.parentcenterhub.org/region-d/"
+  },
+  "Alabama": {
+    "names": [
+      "Alabama Parent Education Center"
+    ],
+    "source": "https://www.parentcenterhub.org/region-b/"
+  },
+  "Arkansas": {
+    "names": [
+      "The Center for Exceptional Families"
+    ],
+    "source": "https://www.parentcenterhub.org/region-b/"
+  },
+  "Florida": {
+    "names": [
+      "Parent Support Network \u2013 Family Network on Disabilities",
+      "Parent Education Network \u2013 Family Network on Disabilities",
+      "Parents of the Panhandle Information Network \u2013 Family Network on Disabilities",
+      "Parent to Parent of Miami"
+    ],
+    "source": "https://www.parentcenterhub.org/region-b/"
+  },
+  "Georgia": {
+    "names": [
+      "Parent to Parent of Georgia"
+    ],
+    "source": "https://www.parentcenterhub.org/region-b/"
+  },
+  "Louisiana": {
+    "names": [
+      "Families Helping Families of Jefferson",
+      "Pyramid Community Parent Resource Center"
+    ],
+    "source": "https://www.parentcenterhub.org/region-b/"
+  },
+  "Mississippi": {
+    "names": [
+      "Mississippi Parent Training and Information Center"
+    ],
+    "source": "https://www.parentcenterhub.org/region-b/"
+  },
+  "North Carolina": {
+    "names": [
+      "Exceptional Children\u2019s Assistance Center",
+      "HOPE Family Support Network",
+      "FIRST WNC"
+    ],
+    "source": "https://www.parentcenterhub.org/region-b/"
+  },
+  "Oklahoma": {
+    "names": [
+      "Oklahoma Parents Center",
+      "Pervasive Parenting Center"
+    ],
+    "source": "https://www.parentcenterhub.org/region-b/"
+  },
+  "South Carolina": {
+    "names": [
+      "Family Connection South Carolina",
+      "Family Resource Center for Disabilities and Special Needs"
+    ],
+    "source": "https://www.parentcenterhub.org/region-b/"
+  },
+  "Tennessee": {
+    "names": [
+      "Support and Training for Exceptional Parents"
+    ],
+    "source": "https://www.parentcenterhub.org/region-b/"
+  },
+  "Texas": {
+    "names": [
+      "PACT Project \u2013 Partners Resource Network",
+      "PATH Project \u2013 Partners Resource Network",
+      "PEN Project \u2013 Partners Resource Network",
+      "TEAM Project \u2013 Partners Resource Network",
+      "Children\u2019s Disabilities Information Coalition"
+    ],
+    "source": "https://www.parentcenterhub.org/region-b/"
+  },
+  "Virginia": {
+    "names": [
+      "Parent Educational Advocacy Training Center",
+      "Formed Families Forward"
+    ],
+    "source": "https://www.parentcenterhub.org/region-b/"
+  }
+}

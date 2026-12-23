@@ -1,0 +1,43 @@
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const ts = require('typescript');
+const { DatabaseSync } = require('node:sqlite');
+const db = new DatabaseSync(':memory:');
+for (const f of fs.readdirSync('drizzle').filter(x => x.endsWith('.sql')).sort()) db.exec(fs.readFileSync('drizzle/'+f,'utf8').replaceAll('--> statement-breakpoint',''));
+let user = null;
+const deleted = [];
+const bucket = { delete: async key => { deleted.push(key); } };
+const raw = { prepare(sql){ let args=[]; return { bind(...v){args=v;return this}, async all(){return {results:db.prepare(sql).all(...args)}}, async first(){return db.prepare(sql).get(...args)||null}, run(){return db.prepare(sql).run(...args)} }; }, async batch(statements){db.exec('BEGIN');try{const out=statements.map(s=>s.run());db.exec('COMMIT');return out;}catch(e){db.exec('ROLLBACK');throw e;}} };
+const mod = { exports:{} };
+vm.runInNewContext(ts.transpileModule(fs.readFileSync('app/api/reset-test-data/route.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,{module:mod,exports:mod.exports,require(n){if(n==='cloudflare:workers')return{env:{BUCKET:bucket}};if(n==='@/lib/profile-access')return{profileIdentity:async()=>user,profileJson:(d,s=200)=>Response.json(d,{status:s})};if(n==='@/lib/raw-db')return{rawDb:()=>raw};throw Error(n)},Response,Request,URL,Object,Promise});
+const api=mod.exports;
+const post=(data,origin='https://gps.test')=>api.POST(new Request('https://gps.test/api/reset-test-data',{method:'POST',headers:{origin},body:JSON.stringify(data)}));
+test('reset requires identity and confirmation and clears only the owner account and its workspaces',async()=>{
+ assert.equal((await post({confirmation:'CLEAR MY TEST DATA'})).status,401);
+ const owner={id:'owner',email:'owner@example.test'}, other={id:'other',email:'other@example.test'};
+ for(const [id,u] of [['mine',owner],['theirs',other]]){
+  db.prepare('INSERT INTO care_spaces (id,owner,name,type,created) VALUES (?,?,?,?,1)').run(id,u.id,id,'Family');
+  db.prepare('INSERT INTO care_entries (id,space,author,kind,area,title,body,progress,date,created) VALUES (?,?,?,?,?,?,?,?,?,1)').run(id,id,u.email,'Goal','Home','Test','',0,'2026-09-26');
+  db.prepare('INSERT INTO app_states (user_id,state_json,updated_at) VALUES (?,?,1)').run(u.id,'{}');
+  db.prepare('INSERT INTO sample_uploads (id,owner_id,filename,mime,size,created_at) VALUES (?,?,?,?,1,1)').run(id,u.id,'test.txt','text/plain');
+  db.prepare('INSERT INTO personal_audit (id,owner_id,actor_id,action,created_at) VALUES (?,?,?,?,1)').run(id,u.id,u.id,'Saved test data');
+ }
+ db.prepare('INSERT INTO care_members (id,space,email,role,scope,active,specialty) VALUES (?,?,?,?,?,1,?)').run('member','mine',other.email,'Parent / guardian','All','General support');
+ user=owner;
+ assert.equal((await post({confirmation:'CLEAR MY TEST DATA'},'https://evil.test')).status,403);
+ assert.equal((await post({confirmation:'wrong'})).status,400);
+ const preview=await(await api.GET()).json();assert.equal(preview.workspaces,1);assert.equal(preview.records,1);assert.equal(preview.files,1);
+ const response=await post({confirmation:'CLEAR MY TEST DATA'});assert.equal(response.status,200,JSON.stringify(await response.clone().json()));
+ assert.equal(db.prepare('SELECT COUNT(*) n FROM care_spaces WHERE owner=?').get(owner.id).n,0);
+ assert.equal(db.prepare('SELECT COUNT(*) n FROM care_entries WHERE space=?').get('mine').n,0);
+ assert.equal(db.prepare('SELECT COUNT(*) n FROM care_members WHERE space=?').get('mine').n,0);
+ assert.equal(db.prepare('SELECT COUNT(*) n FROM app_states WHERE user_id=?').get(owner.id).n,0);
+ assert.equal(db.prepare('SELECT COUNT(*) n FROM personal_audit WHERE owner_id=?').get(owner.id).n,0);
+ assert.equal(db.prepare('SELECT COUNT(*) n FROM personal_audit WHERE owner_id=?').get(other.id).n,1);
+ assert.equal(db.prepare('SELECT COUNT(*) n FROM care_spaces WHERE owner=?').get(other.id).n,1);
+ assert.equal(db.prepare('SELECT COUNT(*) n FROM care_entries WHERE space=?').get('theirs').n,1);
+ assert.equal(db.prepare('SELECT COUNT(*) n FROM app_states WHERE user_id=?').get(other.id).n,1);
+ assert.deepEqual(new Set(deleted),new Set(['space/mine','samples/owner/mine','person/owner']));
+});

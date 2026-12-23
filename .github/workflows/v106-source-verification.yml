@@ -1,0 +1,33 @@
+name: V106 extracted-source release verification
+on:
+  push:
+    branches: [v106-deploy-preview]
+    paths:
+      - 'app/**'
+      - 'lib/**'
+      - 'scripts/**'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - '.github/workflows/v106-source-verification.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Activate exact pnpm
+        run: |
+          corepack enable
+          corepack prepare pnpm@11.25.0 --activate
+      - name: Install dependencies
+        run: |
+          pnpm config set dangerouslyAllowAllBuilds true --location project
+          pnpm install --frozen-lockfile
+      - name: Verify extracted source tests and production build
+        run: pnpm run release:check

@@ -8,12 +8,28 @@ permissions:
 jobs:
   release-check:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Extract the V106 source archive if uploaded
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -f GPS_Autism_V106_Staging_Source.zip ]; then
+            mkdir -p "$RUNNER_TEMP/v106-source"
+            unzip -q GPS_Autism_V106_Staging_Source.zip -d "$RUNNER_TEMP/v106-source"
+            SOURCE="$RUNNER_TEMP/v106-source"
+            if [ ! -f "$SOURCE/pnpm-lock.yaml" ]; then
+              SOURCE="$(find "$RUNNER_TEMP/v106-source" -name pnpm-lock.yaml -type f -print -quit | xargs -r dirname)"
+            fi
+            test -f "$SOURCE/pnpm-lock.yaml"
+            test -f "$SOURCE/scripts/release-check.mjs"
+            rsync -a --exclude='.git' --exclude='node_modules' --exclude='.github' "$SOURCE/" "$GITHUB_WORKSPACE/"
+            echo "V106 source extracted and copied."
+          fi
       - name: Verify complete source
         run: |
           test -f pnpm-lock.yaml
@@ -26,5 +42,5 @@ jobs:
           corepack prepare pnpm@11.25.0 --activate
       - name: Install exact dependencies
         run: pnpm install --frozen-lockfile
-      - name: Run original V106 release gate
+      - name: Run original V106 release gate (tests and production build)
         run: pnpm run release:check
